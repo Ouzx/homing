@@ -1,0 +1,44 @@
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 96 116"
+  role="img"
+  aria-label="Stamp with a pigeon"
+>
+  <mask id="holes">
+    <path fill="#fff" d="M0 0h96v116H0z" />
+    <path
+      fill="none"
+      stroke="#000"
+      stroke-width="6"
+      stroke-linecap="round"
+      stroke-dasharray="0 9.6"
+      d="M0 0h96M0 116h96"
+    />
+    <path
+      fill="none"
+      stroke="#000"
+      stroke-width="6"
+      stroke-linecap="round"
+      stroke-dasharray="0 9.667"
+      d="M0 0v116M96 0v116"
+    />
+  </mask>
+  <g mask="url(#holes)">
+    <path fill="#fbfdff" d="M0 0h96v116H0z" />
+    <path fill="#1f4fa8" d="M9 9h78v98H9z" />
+    <g fill="none" stroke="#5f8ad6" stroke-width="1.5">
+      <path
+        d="M9 74q10-5 19.5 0t19.5 0t19.5 0t19.5 0M9 82q10-5 19.5 0t19.5 0t19.5 0t19.5 0M9 90q10-5 19.5 0t19.5 0t19.5 0t19.5 0M9 98q10-5 19.5 0t19.5 0t19.5 0t19.5 0"
+      />
+    </g>
+    <g fill="#fbfdff" transform="translate(50 56) scale(.62)">
+      <path
+        d="M46-20C42-29 28-30 23-19C18-11-6-10-30 0L-60 5L-57 15L-31 13C-14 23 16 24 29 9C37 1 38-7 47-13L56-14Z"
+      />
+      <path
+        d="M20-4C18-28 0-52-30-62C-26-55-27-52-34-54C-29-47-31-44-38-44C-31-38-32-34-39-32C-30-28-24-14-14-2Z"
+      />
+    </g>
+    <path fill="#fbfdff" d="M70 17h6v18h-5V23l-5 2v-5z" />
+  </g>
+</svg>

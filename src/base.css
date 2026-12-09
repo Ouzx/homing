@@ -1,0 +1,147 @@
+/* Airmail paper by day, the same paper by lamplight at night. */
+:root {
+  color-scheme: light dark;
+  --sea: light-dark(#c3d9ec, #0b1530);
+  --land: light-dark(#e6f0f8, #1c2d5c);
+  --line: light-dark(#94b4d2, #3a5190);
+  --paper: light-dark(#f8fcff, #1a2a57);
+  --fold: light-dark(#dde9f4, #24376d);
+  --ink: light-dark(#15296b, #e4edff);
+  --soft: light-dark(#3d5688, #a9bce8);
+  --red: light-dark(#c41d32, #ff7a7f);
+  --blue: light-dark(#1f4fa8, #8fb2ff);
+  --on-ink: light-dark(#f8fcff, #0b1530);
+  --shade: light-dark(rgb(21 41 107 / 0.28), rgb(0 0 0 / 0.5));
+  --edge: 2rem;
+  --hand: "La Belle Aurore", cursive;
+
+  font:
+    500 1.125rem / 1.35 "Barlow Condensed",
+    "Arial Narrow",
+    sans-serif;
+  color: var(--ink);
+  background: var(--sea);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  min-height: 100dvh;
+  margin: 0;
+  overflow-x: clip;
+}
+
+h1,
+h2,
+p,
+ul,
+blockquote {
+  margin: 0;
+  padding: 0;
+}
+
+h2 {
+  font-size: 1.75rem;
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+ul {
+  list-style: none;
+}
+
+a {
+  color: inherit;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: start;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
+button:hover {
+  color: var(--red);
+}
+
+:focus-visible {
+  outline: 3px solid var(--red);
+  outline-offset: 3px;
+}
+
+.top {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 1rem;
+  padding: 1rem var(--edge) 0;
+}
+
+.top h1 {
+  font-size: 3.5rem;
+  font-style: italic;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.foot {
+  padding: 0.5rem var(--edge) 1rem;
+  font-size: 1rem;
+  color: var(--soft);
+}
+
+main {
+  display: grid;
+  grid-template: "writing map" minmax(24rem, 1fr) "writing letters" auto / 24rem minmax(0, 1fr);
+  gap: 1rem 2.5rem;
+  padding: 1rem var(--edge);
+}
+
+.writing {
+  position: relative;
+  z-index: 1;
+  grid-area: writing;
+}
+
+.trouble {
+  padding-inline-start: 0.75rem;
+  border-inline-start: 4px solid var(--red);
+}
+
+@media (width < 56rem) {
+  :root {
+    --edge: 1rem;
+  }
+
+  main {
+    grid-template: "map" 17rem "writing" auto "letters" auto / minmax(0, 1fr);
+    gap: 1.5rem;
+  }
+
+  .writing {
+    justify-self: center;
+    width: 100%;
+    max-width: 26rem;
+  }
+}
