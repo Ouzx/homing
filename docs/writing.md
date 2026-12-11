@@ -1,0 +1,31 @@
+# Write a letter
+
+```tree
+Write a letter: from a blank sheet to a pigeon on its way
+├── 1. Fill in the sheet ... a name and a city at each end, and the words
+├── 2. See how far it is ... once both cities are picked
+│   └── Hours on the wing ... from the loft's fastest pigeon to its slowest
+└── 3. Send it → http#"POST /letters"
+    ├── Sent → the pigeon's name, and a blank sheet
+    └── Refused → the loft's own sentence, and the words stay on the sheet
+```
+
+## Fill in the sheet
+
+The form is `src/desk/Desk.tsx#Desk`, one `src/desk/Desk.tsx#End` for each end. The browser checks that nothing is left empty and that the words fit, and the city at the other end can't be picked.
+
+## See how far it is
+
+The two places come from the loft's list, `src/loft/queries.ts#citiesQuery`; `src/App.tsx#routeOf` puts them together, and `src/map/route.ts#kmBetween` measures along the great circle.
+
+## Hours on the wing
+
+We don't know which pigeon will take it, so `src/desk/flyingTime.ts#flyingTime` gives both ends of what `src/loft/queries.ts#pigeonsQuery` tells.
+
+## Send it
+
+`src/loft/queries.ts#sendLetter` posts the draft and gets a flight back.
+
+## Sent
+
+`src/App.tsx#App` says who took it.
