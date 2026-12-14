@@ -7,7 +7,11 @@ The map: the world, turned to the way a letter goes
 │   ├── A route → turned and moved so that it fills the map
 │   │   └── Two cities close by → never nearer than the coastlines look good
 │   └── Another route → it turns there in a second or so
-└── 2. Draw the route ... the great circle, the way a pigeon goes
+├── 2. Draw the route ... the great circle, the way a pigeon goes
+└── 3. Fly the pigeon ... a letter at its feet
+    ├── It glides from one answer of the loft to the next
+    ├── state#flying → it flaps, and leans the way it goes
+    └── state#landed → it comes down, folds its wings and hands over the letter
 ```
 
 `src/map/WorldMap.tsx#WorldMap` draws it all from `world-atlas`, which comes with the page: nothing is loaded from elsewhere.
@@ -23,3 +27,11 @@ The map: the world, turned to the way a letter goes
 ## Draw the route
 
 `src/map/route.ts#along`, on the same line the loft flies.
+
+## Fly the pigeon
+
+`src/map/Pigeon.tsx#Pigeon`, drawn by hand, facing the way it flies.
+
+## It glides from one answer of the loft to the next
+
+`src/map/useTween.ts#useTween` again, for as long as `src/loft/queries.ts#nextLook` waits in the air.

@@ -29,4 +29,4 @@ We don't know which pigeon will take it, so `src/desk/flyingTime.ts#flyingTime` 
 
 ## Sent
 
-`src/App.tsx#App` says who took it.
+`src/App.tsx#App` starts following the flight, and keeps the sender for the next letter.
