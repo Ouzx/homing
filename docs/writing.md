@@ -4,6 +4,7 @@
 Write a letter: from a blank sheet to a pigeon on its way
 ├── 1. Fill in the sheet ... a name and a city at each end, and the words
 ├── 2. See how far it is ... once both cities are picked
+│   ├── The map turns to the way it would go ← see [[docs/map]]
 │   └── Hours on the wing ... from the loft's fastest pigeon to its slowest
 └── 3. Send it → http#"POST /letters"
     ├── Sent → the pigeon's name, and a blank sheet
