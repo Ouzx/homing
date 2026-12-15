@@ -1,0 +1,20 @@
+# Follow a pigeon
+
+```tree
+Follow a pigeon: ask the loft where it is, until it has landed
+├── 1. Ask the loft → src/loft/ask.ts#ask
+│   ├── It refuses → its own sentence, shown as it is #`if (answer && refusal.success)`
+│   ├── It says nothing → "Nobody answers at the loft." #`throw new LoftError(0`
+│   └── It answers in another shape → an error, never a guess #`return shape.parse(body)`
+└── 2. How long until we look again → src/loft/queries.ts#nextLook
+    ├── The loft doesn't know the letter (http#404) → never #`if (error instanceof LoftError`
+    ├── The loft is silent → in 10 seconds #`if (error) return`
+    ├── state#landed → never #`if (flight?.state === "landed")`
+    └── state#flying → in 2 seconds #`return 2_000`
+```
+
+What the loft sends is checked against `src/loft/schemas.ts#Flight` first, and what we don't name there is dropped. Time is the loft's: it may run faster than ours, so no wait here is worked out from a time it gives.
+
+## How long until we look again
+
+`src/loft/queries.ts#flightQuery` asks it after every answer. The pigeon glides for as long as we wait, so it never jumps ← see [[docs/map]].
