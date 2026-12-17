@@ -56,6 +56,14 @@ test("a letter is written, sent and kept", async () => {
   await user.type(screen.getByLabelText("Your words"), "The figs are ripe.");
   await user.click(screen.getByRole("button", { name: "Send by pigeon" }));
 
-  await screen.findByText("Crouton has your letter.");
-  expect(asked).toContain("POST /api/letters");
+  await screen.findByRole("button", { name: /Aksel.*Stretching its wings/ });
+  expect(localStorage.getItem("homing.letters")).toBe('["7"]');
+});
+
+test("a letter the loft doesn't know can be taken off the list", async () => {
+  const user = open(["99"]);
+  await screen.findByText("No pigeon carries that.");
+  await user.click(screen.getByRole("button", { name: "Take it off the list" }));
+
+  expect(localStorage.getItem("homing.letters")).toBe("[]");
 });
