@@ -6,11 +6,18 @@ Follow a pigeon: ask the loft where it is, until it has landed
 │   ├── It refuses → its own sentence, shown as it is #`if (answer && refusal.success)`
 │   ├── It says nothing → "Nobody answers at the loft." #`throw new LoftError(0`
 │   └── It answers in another shape → an error, never a guess #`return shape.parse(body)`
-└── 2. How long until we look again → src/loft/queries.ts#nextLook
-    ├── The loft doesn't know the letter (http#404) → never #`if (error instanceof LoftError`
-    ├── The loft is silent → in 10 seconds #`if (error) return`
-    ├── state#landed → never #`if (flight?.state === "landed")`
-    └── state#flying → in 2 seconds #`return 2_000`
+├── 2. How long until we look again → src/loft/queries.ts#nextLook
+│   ├── The loft doesn't know the letter (http#404) → never #`if (error instanceof LoftError`
+│   ├── The loft is silent → in 10 seconds #`if (error) return`
+│   ├── state#landed → never #`if (flight?.state === "landed")`
+│   └── state#flying → in 2 seconds #`return 2_000`
+├── 3. Say where it is → src/letters/whereabouts.ts#whereabouts
+│   ├── state#landed → "Landed in Oslo" #`if (flight.state === "landed")`
+│   ├── Hardly gone → "Stretching its wings in Lisbon" #`if (flight.flownKm < 1)`
+│   ├── Under 50 km left → "Oslo is in sight" #`if (left < 50)`
+│   └── Else → "1,369 km to go" #`${km(left)} to go`
+└── 4. List every letter sent from here
+    └── The loft doesn't know it → its sentence, and a way to take it off the list
 ```
 
 What the loft sends is checked against `src/loft/schemas.ts#Flight` first, and what we don't name there is dropped. Time is the loft's: it may run faster than ours, so no wait here is worked out from a time it gives.
@@ -18,3 +25,7 @@ What the loft sends is checked against `src/loft/schemas.ts#Flight` first, and w
 ## How long until we look again
 
 `src/loft/queries.ts#flightQuery` asks it after every answer. The pigeon glides for as long as we wait, so it never jumps ← see [[docs/map]].
+
+## List every letter sent from here
+
+`src/letters/Letters.tsx#Letters`, one `src/loft/queries.ts#flightQuery` for each id kept in this browser.

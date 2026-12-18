@@ -6,9 +6,11 @@ Write a letter: from a blank sheet to a pigeon on its way
 ├── 2. See how far it is ... once both cities are picked
 │   ├── The map turns to the way it would go ← see [[docs/map]]
 │   └── Hours on the wing ... from the loft's fastest pigeon to its slowest
-└── 3. Send it → http#"POST /letters"
-    ├── Sent → the pigeon's name, and a blank sheet
-    └── Refused → the loft's own sentence, and the words stay on the sheet
+├── 3. Send it → http#"POST /letters"
+│   ├── Sent → the pigeon's name, and a blank sheet
+│   └── Refused → the loft's own sentence, and the words stay on the sheet
+└── 4. Remember it ......... its id, in this browser alone
+    └── A list we can't read → start a new one
 ```
 
 ## Fill in the sheet
@@ -30,3 +32,11 @@ We don't know which pigeon will take it, so `src/desk/flyingTime.ts#flyingTime` 
 ## Sent
 
 `src/App.tsx#App` starts following the flight, and keeps the sender for the next letter.
+
+## Remember it
+
+`src/letters/useKept.ts#useKept` keeps ids in `localStorage`, newest first. The loft keeps everything else, so a letter can be forgotten here and still arrive.
+
+## A list we can't read
+
+Another page on the same address may have written there: `src/letters/useKept.ts#read` never lets that break the desk.
