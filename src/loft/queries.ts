@@ -1,7 +1,7 @@
 import { mutationOptions, queryOptions } from "@tanstack/react-query";
 import { z } from "zod";
 import { ask, LoftError } from "./ask";
-import { City, type Draft, Flight, Pigeon } from "./schemas";
+import { City, type Draft, Flight, Letter, Pigeon } from "./schemas";
 
 export const citiesQuery = queryOptions({
   queryKey: ["cities"],
@@ -22,6 +22,14 @@ export const flightQuery = (id: string) =>
     refetchInterval: ({ state }) => nextLook(state.data, state.error),
   });
 
+export const letterQuery = (flight: Flight) =>
+  queryOptions({
+    queryKey: ["letter", flight.id],
+    queryFn: () => ask(`/letters/${encodeURIComponent(flight.id)}`, Letter),
+    enabled: mayRead(flight),
+    staleTime: Infinity,
+  });
+
 export const sendLetter = mutationOptions({
   mutationFn: (draft: Draft) =>
     ask("/letters", Flight, {
@@ -30,6 +38,11 @@ export const sendLetter = mutationOptions({
       body: JSON.stringify(draft),
     }),
 });
+
+/** Whether the words may be asked for. The loft refuses too, but we don't even try. */
+export function mayRead(flight: Flight): boolean {
+  return flight.state !== "flying";
+}
 
 /** How long until we look at a flight again, in ms, or false for never. */
 export function nextLook(flight: Flight | undefined, error: Error | null): number | false {

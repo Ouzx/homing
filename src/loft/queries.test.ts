@@ -1,7 +1,12 @@
 import { expect, test } from "vitest";
 import { testFlight } from "../test/flight";
 import { LoftError } from "./ask";
-import { nextLook } from "./queries";
+import { mayRead, nextLook } from "./queries";
+
+test("nobody reads the words before the pigeon lands", () => {
+  expect(mayRead(testFlight())).toBe(false);
+  expect(mayRead(testFlight({ state: "landed" }))).toBe(true);
+});
 
 test("we look often in the air, seldom at a silent loft, and never again after landing", () => {
   expect(nextLook(testFlight(), null)).toBe(2_000);
