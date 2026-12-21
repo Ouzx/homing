@@ -2,6 +2,7 @@ import { useQueries, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { Desk } from "./desk/Desk";
 import { Letters } from "./letters/Letters";
+import { OpenLetter } from "./letters/OpenLetter";
 import { useKept } from "./letters/useKept";
 import { citiesQuery, flightQuery } from "./loft/queries";
 import type { City, Draft, Flight } from "./loft/schemas";
@@ -16,6 +17,7 @@ export function App() {
   const { ids, keep, forget } = useKept();
   const [draft, setDraft] = useState(BLANK);
   const [openId, setOpenId] = useState<string | null>(null);
+  const [freshId, setFreshId] = useState<string | null>(null);
 
   const { data: cities = [] } = useQuery(citiesQuery);
   const flights = useQueries({ queries: ids.map(flightQuery) });
@@ -30,6 +32,7 @@ export function App() {
   function sent(flight: Flight) {
     client.setQueryData(flightQuery(flight.id).queryKey, flight);
     keep(flight.id);
+    setFreshId(flight.id);
     setOpenId(flight.id);
     // The sender stays the same, more often than not.
     setDraft({ ...BLANK, from: draft.from });
@@ -38,8 +41,16 @@ export function App() {
   return (
     <>
       <div className="writing">
-        <Desk cities={cities} draft={draft} route={route} onDraft={setDraft} onSent={sent} />
-        {flight && <p role="status">{flight.pigeon.name} has your letter.</p>}
+        {flight ? (
+          <OpenLetter
+            key={flight.id}
+            flight={flight}
+            fresh={flight.id === freshId}
+            onClose={() => setOpenId(null)}
+          />
+        ) : (
+          <Desk cities={cities} draft={draft} route={route} onDraft={setDraft} onSent={sent} />
+        )}
       </div>
       <WorldMap cities={cities} route={route} flight={flight} />
       <Letters letters={letters} openId={openId} onOpen={setOpenId} onForget={forget} />

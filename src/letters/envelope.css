@@ -1,0 +1,72 @@
+.envelope {
+  position: relative;
+  aspect-ratio: 1.6;
+  padding: 1rem 1.25rem;
+  background: var(--paper);
+  box-shadow: 0 18px 40px -18px var(--shade);
+}
+
+/* Once it's open, the letter needs the room more. */
+.envelope[data-opened="true"] {
+  aspect-ratio: 2.2;
+}
+
+.envelope .sender {
+  max-width: 55%;
+  font-size: 1rem;
+  color: var(--soft);
+}
+
+.envelope address {
+  position: absolute;
+  inset: auto 1.25rem 1rem 24%;
+  display: grid;
+  font-style: normal;
+}
+
+.envelope address > * {
+  padding-bottom: 0.15rem;
+  overflow: hidden;
+  border-bottom: 1.5px solid var(--line);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.envelope address b {
+  font-family: var(--hand);
+  font-size: 1.9rem;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+.envelope address span {
+  font-size: 1.35rem;
+}
+
+.envelope .stamp {
+  position: absolute;
+  inset: 1rem 1.25rem auto auto;
+  width: 19%;
+  filter: drop-shadow(0 1px 2px var(--shade));
+}
+
+/* Half on the stamp, as the post office does it, so that nobody uses it twice. */
+.envelope .postmark {
+  position: absolute;
+  inset: 1.75rem 19% auto auto;
+  display: grid;
+  place-content: center;
+  width: 5.5rem;
+  aspect-ratio: 1;
+  padding: 0 0.75rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.1;
+  color: var(--red);
+  text-align: center;
+  border: 2px solid;
+  border-radius: 50%;
+  outline: 2px solid;
+  outline-offset: -8px;
+  rotate: -14deg;
+}

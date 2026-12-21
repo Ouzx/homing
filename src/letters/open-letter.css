@@ -1,0 +1,189 @@
+.open-letter {
+  position: relative;
+  display: grid;
+  margin-top: 1rem;
+}
+
+/* A slip from the loft, clipped behind the envelope. */
+.open-letter .slip {
+  display: grid;
+  gap: 0.25rem;
+  margin: 0 0.75rem;
+  padding: 1rem 1.25rem;
+  background: var(--fold);
+  box-shadow: 0 18px 40px -18px var(--shade);
+}
+
+.open-letter .slip .trait {
+  color: var(--soft);
+}
+
+.open-letter .slip button {
+  justify-self: start;
+  margin-top: 0.5rem;
+}
+
+/* The sheet stands in its envelope, its lower edge still inside. */
+.open-letter .unfolding {
+  display: grid;
+  margin: 0 0.75rem -3rem;
+  perspective: 60rem;
+}
+
+.open-letter .sheet {
+  min-height: 12rem;
+  max-height: 25.5rem;
+  padding: 1rem 1.25rem 4rem;
+  overflow: auto;
+  font: 1.5rem / 1.35 var(--hand);
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+  background: var(--fold);
+  box-shadow: 0 18px 40px -18px var(--shade);
+}
+
+.open-letter .envelope {
+  z-index: 1;
+}
+
+/* Seen only while it moves: someone who asked for less motion never meets it. */
+.folding {
+  position: absolute;
+  inset: -1rem 1rem auto;
+  display: none;
+  height: 21rem;
+  perspective: 60rem;
+}
+
+.folding span {
+  position: absolute;
+  inset-inline: 0;
+  height: 33.4%;
+  background: repeating-linear-gradient(transparent 0 2.1rem, var(--line) 2.1rem 2.2rem)
+    var(--paper);
+  box-shadow: 0 0 6px var(--shade);
+}
+
+.folding .top {
+  top: 0;
+  transform-origin: bottom;
+}
+
+.folding .middle {
+  top: 33.3%;
+}
+
+.folding .bottom {
+  top: 66.6%;
+  transform-origin: top;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .open-letter .unfolding {
+    animation: rise 1100ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+
+  .open-letter .sheet {
+    transform-origin: bottom;
+    animation: unfold 1100ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+
+  .folding {
+    display: block;
+    animation: slip-in 1300ms ease-in both;
+  }
+
+  .folding .top {
+    animation: fold-down 400ms 150ms ease-in-out both;
+  }
+
+  .folding .bottom {
+    animation: fold-up 400ms 450ms ease-in-out both;
+  }
+
+  .folding ~ * {
+    animation: arrive 500ms 850ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+
+  .folding ~ .envelope .postmark {
+    animation: thump 250ms 1450ms ease-in both;
+  }
+}
+
+@keyframes rise {
+  from {
+    grid-template-rows: 0fr;
+    translate: 0 30%;
+  }
+
+  to {
+    grid-template-rows: 1fr;
+  }
+}
+
+@keyframes unfold {
+  from {
+    transform: rotateX(-75deg);
+  }
+}
+
+/* Past the middle of a fold we see the back of the sheet, which has no lines. */
+@keyframes fold-down {
+  50% {
+    background: var(--paper);
+  }
+
+  51%,
+  to {
+    background: var(--fold);
+  }
+
+  to {
+    transform: rotateX(-178deg);
+  }
+}
+
+@keyframes fold-up {
+  50% {
+    background: var(--paper);
+  }
+
+  51%,
+  to {
+    background: var(--fold);
+  }
+
+  to {
+    transform: rotateX(178deg);
+  }
+}
+
+@keyframes slip-in {
+  65% {
+    opacity: 1;
+    translate: 0 0;
+  }
+
+  99% {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+    translate: 0 4rem;
+  }
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+    translate: 0 5rem;
+  }
+}
+
+@keyframes thump {
+  from {
+    opacity: 0;
+    scale: 1.8;
+  }
+}
