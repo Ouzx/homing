@@ -7,7 +7,7 @@ Write a letter: from a blank sheet to a pigeon on its way
 │   ├── The map turns to the way it would go ← see [[docs/map]]
 │   └── Hours on the wing ... from the loft's fastest pigeon to its slowest
 ├── 3. Send it → http#"POST /letters"
-│   ├── Sent → the pigeon's name, and a blank sheet
+│   ├── Sent → the sheet folds in three and slips into its envelope
 │   └── Refused → the loft's own sentence, and the words stay on the sheet
 └── 4. Remember it ......... its id, in this browser alone
     └── A list we can't read → start a new one
@@ -31,7 +31,7 @@ We don't know which pigeon will take it, so `src/desk/flyingTime.ts#flyingTime` 
 
 ## Sent
 
-`src/App.tsx#App` starts following the flight, and keeps the sender for the next letter.
+`src/App.tsx#App` puts the new flight on the desk, and keeps the sender for the next letter. The fold is `src/letters/OpenLetter.tsx#Folding`: all of it is in the stylesheet, so someone who asked for less motion never sees it.
 
 ## Remember it
 

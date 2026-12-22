@@ -21,6 +21,16 @@ bun run dev                # http://localhost:5173
 
 The same commands CI runs: `bun run lint`, `bun run test`, `bun run build`.
 
+## Find your way
+
+| Folder         | What's in it                                                   |
+| -------------- | -------------------------------------------------------------- |
+| `docs/`        | The flows, as trees. Start at [`docs/index.md`](docs/index.md) |
+| `src/desk/`    | The sheet you write on                                         |
+| `src/map/`     | The world, the route and the pigeon                            |
+| `src/letters/` | The envelopes, the list, and the open letter                   |
+| `src/loft/`    | What we ask the loft, and what we believe of its answers       |
+
 TypeScript, React, TanStack Query, Zod and d3-geo. The map comes from [world-atlas](https://github.com/topojson/world-atlas), the styles are plain CSS, and the browser loads nothing from anywhere else.
 
 MIT. Pigeons not included.
