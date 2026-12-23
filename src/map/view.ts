@@ -49,11 +49,12 @@ function fitted(turn: number, shape: GeoPermissibleObjects, { width, height }: S
   return { turn, scale: projection.scale(), x, y };
 }
 
-/** A view between two others. */
+/** A view between two others. It turns the short way round, over the date line if need be. */
 export function mixViews(a: View, b: View, part: number): View {
+  const turn = ((b.turn - a.turn + 540) % 360) - 180;
   const mix = (from: number, to: number) => from + (to - from) * part;
   return {
-    turn: mix(a.turn, b.turn),
+    turn: a.turn + turn * part,
     scale: mix(a.scale, b.scale),
     x: mix(a.x, b.x),
     y: mix(a.y, b.y),

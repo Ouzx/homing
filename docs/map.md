@@ -7,6 +7,7 @@ The map: the world, turned to the way a letter goes
 │   ├── A route → turned and moved so that it fills the map
 │   │   └── Two cities close by → never nearer than the coastlines look good
 │   └── Another route → it turns there in a second or so
+│       └── Over the date line → the short way round
 ├── 2. Draw the route ... the great circle, the way a pigeon goes
 └── 3. Fly the pigeon ... a letter at its feet
     ├── It glides from one answer of the loft to the next
@@ -23,6 +24,10 @@ The map: the world, turned to the way a letter goes
 ## Another route
 
 `src/map/useTween.ts#useTween` goes from one view to the next with `src/map/view.ts#mixViews`. Someone who asked for less motion gets the next view at once.
+
+## Over the date line
+
+Tokyo to San Francisco turned the map across all of Asia and Europe before: `src/map/view.ts#mixViews` takes the difference of two longitudes, never more than half a turn.
 
 ## Draw the route
 

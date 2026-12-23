@@ -1,6 +1,6 @@
 import { expect, test } from "vitest";
 import { kmBetween, point } from "./route";
-import { projectionOf, viewOf } from "./view";
+import { mixViews, projectionOf, viewOf } from "./view";
 
 const tokyo = { city: "Tokyo", lat: 35.68, lon: 139.69 };
 const lima = { city: "Lima", lat: -12.05, lon: -77.04 };
@@ -21,6 +21,11 @@ test.each([
     expect(y).toBeGreaterThan(0);
     expect(y).toBeLessThan(size.height);
   }
+});
+
+test("the map turns the short way round, over the date line", () => {
+  const view = { scale: 100, x: 0, y: 0 };
+  expect(mixViews({ ...view, turn: 170 }, { ...view, turn: -170 }, 0.5).turn).toBe(180);
 });
 
 test("Paris to Berlin is about 880 km", () => {
