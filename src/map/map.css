@@ -7,6 +7,17 @@
   pointer-events: none;
 }
 
+/* On a phone it lies behind the title and fades out before the desk. */
+@media (width < 56rem) {
+  .map {
+    width: calc(100% + 2 * var(--edge));
+    height: calc(100% + 8rem);
+    margin: -5rem calc(-1 * var(--edge)) 0;
+    overflow: hidden;
+    mask: linear-gradient(transparent, #000 15% 75%, transparent);
+  }
+}
+
 .map path {
   fill: none;
   stroke-linecap: round;
