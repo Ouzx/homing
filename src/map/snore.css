@@ -1,0 +1,24 @@
+.map .snore text {
+  font-size: 1rem;
+  font-style: italic;
+  font-weight: 800;
+  fill: var(--ink);
+  animation: drift 3s ease-in-out infinite;
+}
+
+.map .snore text:nth-child(2) {
+  font-size: 1.35rem;
+  animation-delay: 300ms;
+}
+
+.map .snore text:nth-child(3) {
+  font-size: 1.75rem;
+  animation-delay: 600ms;
+}
+
+@keyframes drift {
+  50% {
+    opacity: 0.35;
+    transform: translate(4px, -6px);
+  }
+}

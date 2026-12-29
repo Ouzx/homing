@@ -1,5 +1,6 @@
 import type { Flight } from "../loft/schemas";
 import { Sleeper } from "./Sleeper";
+import { Snore } from "./Snore";
 import "./pigeon.css";
 
 type XY = [number, number];
@@ -16,13 +17,16 @@ export function Pigeon({ at, ahead, behind, state }: Props) {
   const tilt = state === "flying" ? Math.max(-STEEPEST, Math.min(STEEPEST, climb)) : 0;
 
   return (
-    <g transform={`translate(${at[0]} ${at[1]}) scale(${side} 1)`}>
-      <g className="pigeon" data-state={state}>
-        <ellipse className="shadow" rx="20" ry="4" />
-        <g className="lift">
-          <g className="bob">{state === "roosting" ? <Sleeper /> : <Awake tilt={tilt} />}</g>
+    <g transform={`translate(${at[0]} ${at[1]})`}>
+      <g transform={`scale(${side} 1)`}>
+        <g className="pigeon" data-state={state}>
+          <ellipse className="shadow" rx="20" ry="4" />
+          <g className="lift">
+            <g className="bob">{state === "roosting" ? <Sleeper /> : <Awake tilt={tilt} />}</g>
+          </g>
         </g>
       </g>
+      {state === "roosting" && <Snore />}
     </g>
   );
 }

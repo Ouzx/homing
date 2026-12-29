@@ -13,6 +13,7 @@ The map: the world, turned to the way a letter goes
     ├── It glides from one answer of the loft to the next
     ├── state#flying → it flaps, and leans the way it goes
     ├── state#roosting → sat down, eyes shut, its head in its shoulders
+    │   └── Three z's go up from it
     └── state#landed → it comes down, folds its wings and hands over the letter
 ```
 
@@ -45,3 +46,7 @@ Tokyo to San Francisco turned the map across all of Asia and Europe before: `src
 ## state#roosting
 
 `src/map/Sleeper.tsx#Sleeper`. That's how pigeons do it: the head goes down into the shoulders, not under a wing.
+
+## Three z's go up from it
+
+`src/map/Snore.tsx#Snore`, outside the bird, so that they read right when it faces west.
