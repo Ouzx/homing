@@ -1,12 +1,13 @@
 import type { UseQueryResult } from "@tanstack/react-query";
 import { useId } from "react";
-import type { Flight } from "../loft/schemas";
+import type { City, Flight } from "../loft/schemas";
 import { whereabouts } from "./whereabouts";
 import "./letters.css";
 
 export type KeptLetter = Pick<UseQueryResult<Flight>, "data" | "error"> & { id: string };
 
 type Props = {
+  cities: City[];
   letters: KeptLetter[];
   openId: string | null;
   onOpen: (id: string) => void;
@@ -14,7 +15,7 @@ type Props = {
 };
 
 /** Every letter sent from this browser, newest first. */
-export function Letters({ letters, openId, onOpen, onForget }: Props) {
+export function Letters({ cities, letters, openId, onOpen, onForget }: Props) {
   const title = useId();
   return (
     <section className="letters" aria-labelledby={title}>
@@ -33,7 +34,7 @@ export function Letters({ letters, openId, onOpen, onForget }: Props) {
               >
                 <b>{data.to.name}</b>
                 <span>{data.to.city}</span>
-                <span>{whereabouts(data)}</span>
+                <span>{whereabouts(data, cities)}</span>
               </button>
             ) : (
               <div className="letter">

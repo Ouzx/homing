@@ -1,15 +1,15 @@
 import { useQuery } from "@tanstack/react-query";
 import { useEffect, useRef } from "react";
 import { letterQuery } from "../loft/queries";
-import type { Flight } from "../loft/schemas";
+import type { City, Flight } from "../loft/schemas";
 import { Envelope } from "./Envelope";
 import { when, whereabouts } from "./whereabouts";
 import "./open-letter.css";
 
-type Props = { flight: Flight; fresh: boolean; onClose: () => void };
+type Props = { cities: City[]; flight: Flight; fresh: boolean; onClose: () => void };
 
 /** A letter on the desk: its envelope while the pigeon flies, its words once it has landed. */
-export function OpenLetter({ flight, fresh, onClose }: Props) {
+export function OpenLetter({ cities, flight, fresh, onClose }: Props) {
   const { data: letter, error } = useQuery(letterQuery(flight));
   const { pigeon } = flight;
   const page = useRef<HTMLElement>(null);
@@ -32,10 +32,11 @@ export function OpenLetter({ flight, fresh, onClose }: Props) {
       {fresh && <Folding />}
       <Envelope flight={flight} opened={letter !== undefined} />
       <div className="slip">
-        <h2>{whereabouts(flight)}</h2>
+        <h2>{whereabouts(flight, cities)}</h2>
         <p role="status">
           {pigeon.name} {flight.state === "landed" ? "landed" : "lands"} on {when(flight.lands)}.
         </p>
+        {flight.state === "roosting" && <p>Sleeps until {when(flight.roosts.until)}.</p>}
         <p className="trait">
           {pigeon.kmh} km/h. {pigeon.trait}.
         </p>

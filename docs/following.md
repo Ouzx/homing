@@ -14,11 +14,17 @@ Follow a pigeon: ask the loft where it is, until it has landed
 │   └── state#flying → in 2 seconds #`return 2_000`
 ├── 3. Say where it is → src/letters/whereabouts.ts#whereabouts
 │   ├── state#landed → "Landed in Oslo" #`if (flight.state === "landed")`
+│   ├── state#roosting → "Asleep", and where #`if (flight.state === "roosting")`
+│   │   └── Told by the nearest city → src/letters/sleepingPlace.ts#sleepingPlace
+│   │       ├── No cities yet → "somewhere quiet" #`if (!nearest)`
+│   │       ├── Within 30 km of its middle → "in Paris" #`if (away < IN_TOWN)`
+│   │       └── Further out → "291 km from Paris" #`${km(away)} from`
 │   ├── Hardly gone → "Stretching its wings in Lisbon" #`if (flight.flownKm < 1)`
 │   ├── Under 50 km left → "Oslo is in sight" #`if (left < 50)`
 │   └── Else → "1,369 km to go" #`${km(left)} to go`
-└── 4. List every letter sent from here
-    └── The loft doesn't know it → its sentence, and a way to take it off the list
+├── 4. List every letter sent from here
+│   └── The loft doesn't know it → its sentence, and a way to take it off the list
+└── 5. Say when it flies on ... under where it sleeps
 ```
 
 What the loft sends is checked against `src/loft/schemas.ts#Flight` first, and what we don't name there is dropped. Time is the loft's: it may run faster than ours, so no wait here is worked out from a time it gives.
@@ -34,3 +40,7 @@ It comes with its roost, where it is and until when: `src/loft/schemas.ts#Flight
 ## List every letter sent from here
 
 `src/letters/Letters.tsx#Letters`, one `src/loft/queries.ts#flightQuery` for each id kept in this browser.
+
+## Say when it flies on
+
+`src/letters/OpenLetter.tsx#OpenLetter` shows the end of its roost, by the reader's own clock and calendar.
