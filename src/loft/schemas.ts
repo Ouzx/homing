@@ -9,9 +9,8 @@ const Address = Person.extend(Spot.shape);
 export const City = Spot.extend({ name: z.string() });
 export const Pigeon = z.object({ name: z.string(), kmh: z.number(), trait: z.string() });
 
-export const Flight = z.object({
+const AnyFlight = z.object({
   id: z.string(),
-  state: z.enum(["flying", "landed"]),
   pigeon: Pigeon,
   from: Address,
   to: Address,
@@ -21,6 +20,15 @@ export const Flight = z.object({
   flownKm: z.number(),
   at: Spot,
 });
+
+/** A sleeping pigeon comes with its roost: where it is, and until when. */
+export const Flight = z.discriminatedUnion("state", [
+  AnyFlight.extend({ state: z.enum(["flying", "landed"]) }),
+  AnyFlight.extend({
+    state: z.literal("roosting"),
+    roosts: z.object({ at: Spot, until: z.iso.datetime() }),
+  }),
+]);
 
 export const Letter = z.object({
   id: z.string(),

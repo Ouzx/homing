@@ -41,7 +41,7 @@ export const sendLetter = mutationOptions({
 
 /** Whether the words may be asked for. The loft refuses too, but we don't even try. */
 export function mayRead(flight: Flight): boolean {
-  return flight.state !== "flying";
+  return flight.state === "landed";
 }
 
 /** How long until we look at a flight again, in ms, or false for never. */
@@ -49,5 +49,6 @@ export function nextLook(flight: Flight | undefined, error: Error | null): numbe
   if (error instanceof LoftError && error.status === 404) return false;
   if (error) return 10_000;
   if (flight?.state === "landed") return false;
+  if (flight?.state === "roosting") return 10_000;
   return 2_000;
 }

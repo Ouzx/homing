@@ -10,6 +10,7 @@ Follow a pigeon: ask the loft where it is, until it has landed
 │   ├── The loft doesn't know the letter (http#404) → never #`if (error instanceof LoftError`
 │   ├── The loft is silent → in 10 seconds #`if (error) return`
 │   ├── state#landed → never #`if (flight?.state === "landed")`
+│   ├── state#roosting → in 10 seconds, as it isn't going anywhere #`if (flight?.state === "roosting")`
 │   └── state#flying → in 2 seconds #`return 2_000`
 ├── 3. Say where it is → src/letters/whereabouts.ts#whereabouts
 │   ├── state#landed → "Landed in Oslo" #`if (flight.state === "landed")`
@@ -25,6 +26,10 @@ What the loft sends is checked against `src/loft/schemas.ts#Flight` first, and w
 ## How long until we look again
 
 `src/loft/queries.ts#flightQuery` asks it after every answer. The pigeon glides for as long as we wait, so it never jumps ← see [[docs/map]].
+
+## state#roosting
+
+It comes with its roost, where it is and until when: `src/loft/schemas.ts#Flight` takes no sleeper without one. We don't wait for dawn itself, as the loft's time may run faster than ours.
 
 ## List every letter sent from here
 

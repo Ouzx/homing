@@ -1,7 +1,6 @@
 import type { Flight } from "../loft/schemas";
 
-/** A flight from Lisbon to Oslo, halfway unless told otherwise. */
-export const testFlight = (changes: Partial<Flight> = {}): Flight => ({
+const halfway: Flight = {
   id: "7",
   state: "flying",
   pigeon: { name: "Crouton", kmh: 61, trait: "Slow, but has never lost a letter" },
@@ -12,5 +11,13 @@ export const testFlight = (changes: Partial<Flight> = {}): Flight => ({
   km: 2738,
   flownKm: 1369,
   at: { lat: 49.8, lon: -1.4 },
-  ...changes,
+};
+
+/** A flight from Lisbon to Oslo, halfway unless told otherwise. */
+export const testFlight = (changes: Partial<Flight> = {}) => ({ ...halfway, ...changes }) as Flight;
+
+/** The same flight, asleep near the Channel for the night. */
+export const nightFlight = testFlight({
+  state: "roosting",
+  roosts: { at: { lat: 49.8, lon: -1.4 }, until: "2026-12-15T07:50:00Z" },
 });
