@@ -1,0 +1,23 @@
+.map .sleeper .lid {
+  stroke: var(--bar);
+  stroke-width: 2.5;
+}
+
+.map .sleeper .post {
+  fill: var(--paper);
+  stroke: var(--ink);
+  stroke-width: 1.5;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sleeper {
+    transform-origin: 0 31px;
+    animation: breathe 4s ease-in-out infinite;
+  }
+}
+
+@keyframes breathe {
+  50% {
+    transform: scale(1.02, 0.95);
+  }
+}

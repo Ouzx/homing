@@ -12,6 +12,7 @@ The map: the world, turned to the way a letter goes
 └── 3. Fly the pigeon ... a letter at its feet
     ├── It glides from one answer of the loft to the next
     ├── state#flying → it flaps, and leans the way it goes
+    ├── state#roosting → sat down, eyes shut, its head in its shoulders
     └── state#landed → it comes down, folds its wings and hands over the letter
 ```
 
@@ -40,3 +41,7 @@ Tokyo to San Francisco turned the map across all of Asia and Europe before: `src
 ## It glides from one answer of the loft to the next
 
 `src/map/useTween.ts#useTween` again, for as long as `src/loft/queries.ts#nextLook` waits in the air.
+
+## state#roosting
+
+`src/map/Sleeper.tsx#Sleeper`. That's how pigeons do it: the head goes down into the shoulders, not under a wing.
