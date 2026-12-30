@@ -4,7 +4,7 @@ import userEvent from "@testing-library/user-event";
 import { beforeEach, expect, test, vi } from "vitest";
 import { App } from "./App";
 import type { Flight } from "./loft/schemas";
-import { testFlight } from "./test/flight";
+import { nightFlight, testFlight } from "./test/flight";
 
 const cities = [
   { name: "Lisbon", lat: 38.72, lon: -9.14 },
@@ -66,6 +66,16 @@ test("the words stay unasked for while the pigeon flies", async () => {
   await user.click(await screen.findByRole("button", { name: /Aksel/ }));
 
   await screen.findByRole("heading", { name: "1,369 km to go" });
+  expect(asked).not.toContain("GET /api/letters/7");
+});
+
+test("a pigeon asleep keeps its letter shut too", async () => {
+  flights = [nightFlight];
+  const user = open(["7"]);
+  await user.click(await screen.findByRole("button", { name: /Aksel/ }));
+
+  await screen.findByRole("heading", { name: /^Asleep .+ km from/ });
+  screen.getByText(/^Sleeps until/);
   expect(asked).not.toContain("GET /api/letters/7");
 });
 

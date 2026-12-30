@@ -44,6 +44,7 @@ export function App() {
         {flight ? (
           <OpenLetter
             key={flight.id}
+            cities={cities}
             flight={flight}
             fresh={flight.id === freshId}
             onClose={() => setOpenId(null)}
@@ -53,7 +54,13 @@ export function App() {
         )}
       </div>
       <WorldMap cities={cities} route={route} flight={flight} />
-      <Letters letters={letters} openId={openId} onOpen={setOpenId} onForget={forget} />
+      <Letters
+        cities={cities}
+        letters={letters}
+        openId={openId}
+        onOpen={setOpenId}
+        onForget={forget}
+      />
     </>
   );
 }

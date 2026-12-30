@@ -2,7 +2,7 @@
 
 **A sample project made for the demos of [treefy](https://github.com/Ouzx/treefy). Its history and its pull requests are part of the sample.**
 
-Write a letter, and a pigeon takes it across the map as fast as a pigeon flies. Lisbon to Oslo is about two days. Nobody reads the words before it lands.
+Write a letter, and a pigeon takes it across the map as fast as a pigeon flies. It sleeps when it gets dark, so Lisbon to Oslo in December is four or five days. Nobody reads the words before it lands.
 
 ## Run it
 
