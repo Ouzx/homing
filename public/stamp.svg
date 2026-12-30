@@ -2,7 +2,7 @@
   xmlns="http://www.w3.org/2000/svg"
   viewBox="0 0 96 116"
   role="img"
-  aria-label="Stamp with a pigeon"
+  aria-label="Airmail stamp: a pigeon crossing the sun"
 >
   <mask id="holes">
     <path fill="#fff" d="M0 0h96v116H0z" />
@@ -23,22 +23,49 @@
       d="M0 0v116M96 0v116"
     />
   </mask>
+  <clipPath id="frame"><path d="M9 9h78v98H9z" /></clipPath>
   <g mask="url(#holes)">
     <path fill="#fbfdff" d="M0 0h96v116H0z" />
-    <path fill="#1f4fa8" d="M9 9h78v98H9z" />
-    <g fill="none" stroke="#5f8ad6" stroke-width="1.5">
+    <g clip-path="url(#frame)">
+      <path fill="#c3d9ec" d="M9 9h78v98H9z" />
       <path
-        d="M9 74q10-5 19.5 0t19.5 0t19.5 0t19.5 0M9 82q10-5 19.5 0t19.5 0t19.5 0t19.5 0M9 90q10-5 19.5 0t19.5 0t19.5 0t19.5 0M9 98q10-5 19.5 0t19.5 0t19.5 0t19.5 0"
+        fill="#e6f0f8"
+        d="M48 58L9 20V9h12zM48 58L36 9h24zM48 58L75 9h12v11zM48 58l39-22v18zM48 58L9 36v18z"
+      />
+      <circle cx="48" cy="54" r="25" fill="#c41d32" />
+      <path fill="#15296b" d="M9 84q20-12 39-3t39-4v30H9z" />
+      <path
+        fill="none"
+        stroke="#c3d9ec"
+        stroke-width="1.5"
+        d="M9 92q20-11 39-2.5t39-4M9 100q20-11 39-2.5t39-4"
+      />
+      <g transform="translate(47 60) scale(.66)">
+        <path
+          fill="#8fa3c4"
+          d="M22-4C24-28 14-50-10-66C-8-58-10-55-16-57C-12-49-14-46-20-46C-14-28-12-14-6-2Z"
+        />
+        <path
+          fill="#15296b"
+          d="M46-20C42-29 28-30 23-19C18-11-6-10-30 0L-60 5L-57 15L-31 13C-14 23 16 24 29 9C37 1 38-7 47-13L56-14Z"
+        />
+        <path
+          fill="#fbfdff"
+          d="M20-4C18-28 0-52-30-62C-26-55-27-52-34-54C-29-47-31-44-38-44C-31-38-32-34-39-32C-30-28-24-14-14-2Z"
+        />
+        <path
+          fill="none"
+          stroke="#15296b"
+          stroke-width="4"
+          stroke-linecap="round"
+          d="M-20-42C-14-32-9-20-6-8M-9-46C-2-36 3-22 5-10"
+        />
+        <circle cx="39" cy="-19" r="2.6" fill="#ff8a3c" />
+      </g>
+      <path
+        fill="#15296b"
+        d="M66 25c0-11 15-11 15-1c0 5-4 7-8 10h8v5H65v-4c5-5 10-8 10-11c0-3-4-3-4 1z"
       />
     </g>
-    <g fill="#fbfdff" transform="translate(50 56) scale(.62)">
-      <path
-        d="M46-20C42-29 28-30 23-19C18-11-6-10-30 0L-60 5L-57 15L-31 13C-14 23 16 24 29 9C37 1 38-7 47-13L56-14Z"
-      />
-      <path
-        d="M20-4C18-28 0-52-30-62C-26-55-27-52-34-54C-29-47-31-44-38-44C-31-38-32-34-39-32C-30-28-24-14-14-2Z"
-      />
-    </g>
-    <path fill="#fbfdff" d="M70 17h6v18h-5V23l-5 2v-5z" />
   </g>
 </svg>
