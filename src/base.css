@@ -13,6 +13,13 @@
   --on-ink: light-dark(#f8fcff, #0b1530);
   --shade: light-dark(rgb(21 41 107 / 0.28), rgb(0 0 0 / 0.5));
   --edge: 2rem;
+  --airmail: repeating-linear-gradient(
+    -45deg,
+    var(--red) 0 0.7rem,
+    transparent 0 1.4rem,
+    var(--blue) 0 2.1rem,
+    transparent 0 2.8rem
+  );
   --hand: "La Belle Aurore", cursive;
 
   font:

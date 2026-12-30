@@ -21,9 +21,11 @@
   align-content: end;
   width: 13rem;
   height: 7.5rem;
-  padding: 0.75rem 1rem;
+  padding: 0.4rem 0.75rem;
   text-decoration: none;
   background: var(--paper);
+  border: 0.35rem solid;
+  border-image: var(--airmail) 6;
   box-shadow: 0 8px 20px -10px var(--shade);
 }
 
