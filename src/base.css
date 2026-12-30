@@ -13,6 +13,13 @@
   --on-ink: light-dark(#f8fcff, #0b1530);
   --shade: light-dark(rgb(21 41 107 / 0.28), rgb(0 0 0 / 0.5));
   --edge: 2rem;
+  --airmail: repeating-linear-gradient(
+    -45deg,
+    var(--red) 0 0.7rem,
+    transparent 0 1.4rem,
+    var(--blue) 0 2.1rem,
+    transparent 0 2.8rem
+  );
   --hand: "La Belle Aurore", cursive;
 
   font:
@@ -103,6 +110,22 @@ button:hover {
   font-weight: 800;
   line-height: 1;
   letter-spacing: -0.02em;
+}
+
+/* The blue sticker that sends a letter through the air. The post writes it in French. */
+.top .par-pigeon {
+  align-self: center;
+  margin-block: 0.4rem;
+  margin-inline-start: auto;
+  padding: 0.15rem 0.9rem;
+  font-size: 1.35rem;
+  font-style: italic;
+  font-weight: 800;
+  color: light-dark(#f8fcff, #0b1530);
+  background: var(--blue);
+  outline: 1.5px solid light-dark(#f8fcff, #0b1530);
+  outline-offset: -5px;
+  rotate: -3deg;
 }
 
 .foot {
