@@ -112,6 +112,22 @@ button:hover {
   letter-spacing: -0.02em;
 }
 
+/* The blue sticker that sends a letter through the air. The post writes it in French. */
+.top .par-pigeon {
+  align-self: center;
+  margin-block: 0.4rem;
+  margin-inline-start: auto;
+  padding: 0.15rem 0.9rem;
+  font-size: 1.35rem;
+  font-style: italic;
+  font-weight: 800;
+  color: light-dark(#f8fcff, #0b1530);
+  background: var(--blue);
+  outline: 1.5px solid light-dark(#f8fcff, #0b1530);
+  outline-offset: -5px;
+  rotate: -3deg;
+}
+
 .foot {
   padding: 0.5rem var(--edge) 1rem;
   font-size: 1rem;
